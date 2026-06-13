@@ -10,7 +10,8 @@ However, saying that it's close to perfect would be arrogant. I'm sure there are
 ## Usage
 
 The main idea is the following:
-_(types are explicitly named for clarity, just use auto)_
+
+_(Types are explicitly named for clarity, just use auto)_
 
 ```cpp
 int main(int argc, char **argv)
@@ -29,7 +30,7 @@ int main(int argc, char **argv)
 }
 ```
 
-you can also use a single-string command line, a small state machine can split it properly:
+You can also use a single-string command line, a small state machine can split it properly:
 
 ```cpp
 const std::vector<std::string> args = p3::argparse::split(cmdline_string);
@@ -61,12 +62,13 @@ struct arguments
 static_assert(p3::argparse::visitable_struct<arguments, char>);
 ```
 
-for maximum visitor constraits, use the following concept on `visitor_type`:
-`p3::argparse::struct_visitor<char, bool, std::size_t, std::filesystem::path, std::vector<std::filesystem::path>>`
-- every relevant member type gets passed into the 
-- note, that the first `char` is not about a member, but rather about the string types you're using in your member descriptors.
+For maximum visitor constraits, use the following concept on `visitor_type`:
 
-the explicitly named type in `name_member<T>(...)` is the semantic tag type. It encodes the parameter names. By leaving it out, the member type becomes the semantic type. Keep in mind, that that will result in more technical names (`--verbosity <u32>` vs `--verbosity <level>`).
+`p3::argparse::struct_visitor<char, bool, std::size_t, std::filesystem::path, std::vector<std::filesystem::path>>`
+- Name every relevant member type that gets passed into the function.
+- Note, that the first `char` is not about a member, but rather about the string types you're using in your member descriptors.
+
+The explicitly named type in `name_member<T>(...)` is the semantic tag type. It encodes the parameter names. By leaving it out, the member type becomes the semantic type. Keep in mind, that that will result in more technical names (`--verbosity <u32>` vs `--verbosity <level>`).
 
 ```cpp
 int main(int argc, char **argv)
@@ -86,9 +88,9 @@ int main(int argc, char **argv)
 
 ### Target Struct: C++26
 
-_note: these are future plans, I barely have gotten any chance to play around with reflection, so far. the relevant parts (`reflect.hpp`) are not implemented and give hard `static_assert` failures, if they're attempted to be used._
+_Note: these are future plans, I barely have gotten any chance to play around with reflection, so far. The relevant parts (`reflect.hpp`) are not implemented and give hard `static_assert` failures, if they're attempted to be used._
 
-now the order inside the struct defines the order in which they will show up.
+Now the order inside the struct defines the order in which they will show up.
 
 ```cpp
 struct arguments
@@ -115,8 +117,8 @@ It's important to note, that `visit_members` has priority over C++26 reflections
 ## Quirks
 
 One decision of mine might surprise you. I've thought long about the combination of single-letter arguments:
-`--def x y` is a long argument name
-`-def x y` is the combination of 3 shortened arguments: `d`, `e` and `f`
+* `--def x y` is a long argument name
+* `-def x y` is the combination of 3 shortened arguments: `d`, `e` and `f`
 
 I decided my framework should expand them into this, which I found more elegant:
 * `-d x y`
@@ -124,8 +126,8 @@ I decided my framework should expand them into this, which I found more elegant:
 * `-f x y`
 
 This allows to simply set a lot of flags at the same time:
-`-abcd` sets them all to true if they're flags
-`-abcd false` forces them all to false
+* `-abcd` sets them all to true if they're flags
+* `-abcd false` forces them all to false
 
 Or if you want to read a file and then overwrite it, you could use:
-`-io my_file.txt`
+* `-io my_file.txt`
